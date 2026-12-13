@@ -1,0 +1,10 @@
+nicegui>=3.0
+numpy
+pandas
+scipy
+matplotlib
+pillow
+rasterio
+torch
+openpyxl
+python-docx

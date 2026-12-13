@@ -1,0 +1,6 @@
+.git
+.venv
+usuario
+__pycache__
+*.zip
+datos/cache

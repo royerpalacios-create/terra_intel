@@ -1,0 +1,1620 @@
+{
+ "modelo": "U-Net multiestación",
+ "version": "1.2",
+ "archivo": "terra_intel_unet_20261209_1758.pt",
+ "run_id": "20261209_1758",
+ "fecha": "09/12/2026",
+ "estaciones": [
+  "SECA",
+  "HUMEDA",
+  "POSLLUVIAS",
+  "PRELLUVIAS"
+ ],
+ "referencia": "consenso Dynamic World ∩ WorldCover 2020–2021, zonas de prueba · TTA",
+ "exactitud": 0.8566,
+ "f1_macro": 0.6295,
+ "miou": 0.5326,
+ "f1_construido": 0.9877,
+ "por_estacion": {
+  "SECA": {
+   "referencia": "consenso_2020_2021",
+   "exactitud": 0.8949,
+   "f1_macro": 0.681,
+   "miou": 0.584,
+   "f1_construido": 0.9907,
+   "pixeles": 97258
+  },
+  "HUMEDA": {
+   "referencia": "consenso_2020_2021",
+   "exactitud": 0.8251,
+   "f1_macro": 0.6013,
+   "miou": 0.5022,
+   "f1_construido": 0.9814,
+   "pixeles": 97258
+  },
+  "POSLLUVIAS": {
+   "referencia": "consenso_2020_2021",
+   "exactitud": 0.8664,
+   "f1_macro": 0.6306,
+   "miou": 0.5366,
+   "f1_construido": 0.9899,
+   "pixeles": 97258
+  },
+  "PRELLUVIAS": {
+   "referencia": "consenso_2020_2021",
+   "exactitud": 0.8398,
+   "f1_macro": 0.6103,
+   "miou": 0.5153,
+   "f1_construido": 0.9886,
+   "pixeles": 97258
+  }
+ },
+ "resultados": {
+  "VALIDATION": {
+   "pseudoetiqueta": {
+    "exactitud_global": 0.7800688445988336,
+    "f1_macro": 0.7169884867856007,
+    "miou": 0.5876891340306195,
+    "pixeles": 4440726,
+    "matriz": [
+     [
+      1212192,
+      27650,
+      37178,
+      18135
+     ],
+     [
+      14433,
+      530451,
+      52594,
+      318708
+     ],
+     [
+      37712,
+      118489,
+      206068,
+      93131
+     ],
+     [
+      7369,
+      210212,
+      41043,
+      1515361
+     ]
+    ],
+    "por_clase": {
+     "construido": {
+      "precision": 0.9532,
+      "exhaustividad": 0.9359,
+      "f1": 0.9445,
+      "iou": 0.8948,
+      "pixeles_verdad": 1295155
+     },
+     "vegetacion_natural": {
+      "precision": 0.5982,
+      "exhaustividad": 0.579,
+      "f1": 0.5884,
+      "iou": 0.4168,
+      "pixeles_verdad": 916186
+     },
+     "cultivos": {
+      "precision": 0.6117,
+      "exhaustividad": 0.4525,
+      "f1": 0.5202,
+      "iou": 0.3515,
+      "pixeles_verdad": 455400
+     },
+     "suelo_desnudo": {
+      "precision": 0.779,
+      "exhaustividad": 0.8542,
+      "f1": 0.8149,
+      "iou": 0.6876,
+      "pixeles_verdad": 1773985
+     }
+    }
+   },
+   "consenso_2020_2021": {
+    "exactitud_global": 0.7388539153968348,
+    "f1_macro": 0.6407884791429026,
+    "miou": 0.5188552269095056,
+    "pixeles": 339940,
+    "matriz": [
+     [
+      108291,
+      24,
+      67,
+      14
+     ],
+     [
+      2169,
+      101053,
+      8302,
+      71784
+     ],
+     [
+      1102,
+      453,
+      3583,
+      806
+     ],
+     [
+      111,
+      2831,
+      1111,
+      38239
+     ]
+    ],
+    "por_clase": {
+     "construido": {
+      "precision": 0.9697,
+      "exhaustividad": 0.999,
+      "f1": 0.9842,
+      "iou": 0.9688,
+      "pixeles_verdad": 108396
+     },
+     "vegetacion_natural": {
+      "precision": 0.9683,
+      "exhaustividad": 0.5513,
+      "f1": 0.7026,
+      "iou": 0.5415,
+      "pixeles_verdad": 183308
+     },
+     "cultivos": {
+      "precision": 0.2743,
+      "exhaustividad": 0.6028,
+      "f1": 0.377,
+      "iou": 0.2323,
+      "pixeles_verdad": 5944
+     },
+     "suelo_desnudo": {
+      "precision": 0.345,
+      "exhaustividad": 0.9042,
+      "f1": 0.4994,
+      "iou": 0.3328,
+      "pixeles_verdad": 42292
+     }
+    }
+   }
+  },
+  "TEST": {
+   "pseudoetiqueta": {
+    "exactitud_global": 0.8257055834819386,
+    "f1_macro": 0.7492021716277574,
+    "miou": 0.6315825133732073,
+    "pixeles": 4587657,
+    "matriz": [
+     [
+      1439623,
+      14222,
+      21738,
+      6241
+     ],
+     [
+      24275,
+      773506,
+      51831,
+      173111
+     ],
+     [
+      6939,
+      104401,
+      149883,
+      113834
+     ],
+     [
+      21553,
+      229516,
+      31942,
+      1425042
+     ]
+    ],
+    "por_clase": {
+     "construido": {
+      "precision": 0.9646,
+      "exhaustividad": 0.9715,
+      "f1": 0.9681,
+      "iou": 0.9381,
+      "pixeles_verdad": 1481824
+     },
+     "vegetacion_natural": {
+      "precision": 0.6896,
+      "exhaustividad": 0.7563,
+      "f1": 0.7214,
+      "iou": 0.5642,
+      "pixeles_verdad": 1022723
+     },
+     "cultivos": {
+      "precision": 0.5869,
+      "exhaustividad": 0.3996,
+      "f1": 0.4755,
+      "iou": 0.3119,
+      "pixeles_verdad": 375057
+     },
+     "suelo_desnudo": {
+      "precision": 0.8294,
+      "exhaustividad": 0.8343,
+      "f1": 0.8318,
+      "iou": 0.7121,
+      "pixeles_verdad": 1708053
+     }
+    }
+   },
+   "consenso_2020_2021": {
+    "exactitud_global": 0.8565773509634169,
+    "f1_macro": 0.6294634638970618,
+    "miou": 0.5326036088306068,
+    "pixeles": 389032,
+    "matriz": [
+     [
+      165030,
+      22,
+      146,
+      54
+     ],
+     [
+      2768,
+      150425,
+      10044,
+      36459
+     ],
+     [
+      112,
+      475,
+      1988,
+      501
+     ],
+     [
+      1022,
+      3751,
+      442,
+      15793
+     ]
+    ],
+    "por_clase": {
+     "construido": {
+      "precision": 0.9769,
+      "exhaustividad": 0.9987,
+      "f1": 0.9877,
+      "iou": 0.9756,
+      "pixeles_verdad": 165252
+     },
+     "vegetacion_natural": {
+      "precision": 0.9725,
+      "exhaustividad": 0.7533,
+      "f1": 0.849,
+      "iou": 0.7376,
+      "pixeles_verdad": 199696
+     },
+     "cultivos": {
+      "precision": 0.1575,
+      "exhaustividad": 0.6463,
+      "f1": 0.2533,
+      "iou": 0.145,
+      "pixeles_verdad": 3076
+     },
+     "suelo_desnudo": {
+      "precision": 0.2991,
+      "exhaustividad": 0.7518,
+      "f1": 0.4279,
+      "iou": 0.2722,
+      "pixeles_verdad": 21008
+     }
+    }
+   }
+  }
+ },
+ "resultados_por_estacion": {
+  "VALIDATION": {
+   "SECA": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.806560703119109,
+     "f1_macro": 0.755274265384276,
+     "miou": 0.6301419021490137,
+     "pixeles": 1140518,
+     "matriz": [
+      [
+       313068,
+       7807,
+       8312,
+       2468
+      ],
+      [
+       3183,
+       168556,
+       14661,
+       47331
+      ],
+      [
+       9206,
+       28981,
+       60501,
+       17890
+      ],
+      [
+       1554,
+       65949,
+       13279,
+       377772
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9574,
+       "exhaustividad": 0.944,
+       "f1": 0.9506,
+       "iou": 0.9059,
+       "pixeles_verdad": 331655
+      },
+      "vegetacion_natural": {
+       "precision": 0.6213,
+       "exhaustividad": 0.7212,
+       "f1": 0.6675,
+       "iou": 0.501,
+       "pixeles_verdad": 233731
+      },
+      "cultivos": {
+       "precision": 0.6253,
+       "exhaustividad": 0.519,
+       "f1": 0.5672,
+       "iou": 0.3959,
+       "pixeles_verdad": 116578
+      },
+      "suelo_desnudo": {
+       "precision": 0.848,
+       "exhaustividad": 0.8238,
+       "f1": 0.8358,
+       "iou": 0.7179,
+       "pixeles_verdad": 458554
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.8304406659998823,
+     "f1_macro": 0.7065348961191735,
+     "miou": 0.592897012109776,
+     "pixeles": 84985,
+     "matriz": [
+      [
+       27073,
+       5,
+       19,
+       2
+      ],
+      [
+       506,
+       33399,
+       2022,
+       9900
+      ],
+      [
+       239,
+       43,
+       957,
+       247
+      ],
+      [
+       41,
+       1047,
+       339,
+       9146
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9718,
+       "exhaustividad": 0.999,
+       "f1": 0.9852,
+       "iou": 0.9709,
+       "pixeles_verdad": 27099
+      },
+      "vegetacion_natural": {
+       "precision": 0.9683,
+       "exhaustividad": 0.7288,
+       "f1": 0.8316,
+       "iou": 0.7118,
+       "pixeles_verdad": 45827
+      },
+      "cultivos": {
+       "precision": 0.2868,
+       "exhaustividad": 0.644,
+       "f1": 0.3968,
+       "iou": 0.2475,
+       "pixeles_verdad": 1486
+      },
+      "suelo_desnudo": {
+       "precision": 0.474,
+       "exhaustividad": 0.865,
+       "f1": 0.6124,
+       "iou": 0.4414,
+       "pixeles_verdad": 10573
+      }
+     }
+    }
+   },
+   "HUMEDA": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.7477165706202712,
+     "f1_macro": 0.6752429724715364,
+     "miou": 0.5445030220038716,
+     "pixeles": 1136777,
+     "matriz": [
+      [
+       307610,
+       6649,
+       10583,
+       6813
+      ],
+      [
+       4076,
+       106544,
+       14793,
+       108116
+      ],
+      [
+       9987,
+       30910,
+       48523,
+       27050
+      ],
+      [
+       2152,
+       55177,
+       10484,
+       387310
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9499,
+       "exhaustividad": 0.9275,
+       "f1": 0.9386,
+       "iou": 0.8843,
+       "pixeles_verdad": 331655
+      },
+      "vegetacion_natural": {
+       "precision": 0.5346,
+       "exhaustividad": 0.4562,
+       "f1": 0.4923,
+       "iou": 0.3266,
+       "pixeles_verdad": 233529
+      },
+      "cultivos": {
+       "precision": 0.575,
+       "exhaustividad": 0.4166,
+       "f1": 0.4832,
+       "iou": 0.3185,
+       "pixeles_verdad": 116470
+      },
+      "suelo_desnudo": {
+       "precision": 0.7318,
+       "exhaustividad": 0.851,
+       "f1": 0.7869,
+       "iou": 0.6486,
+       "pixeles_verdad": 455123
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.6677060657763134,
+     "f1_macro": 0.5818157014293621,
+     "miou": 0.4627883885346178,
+     "pixeles": 84985,
+     "matriz": [
+      [
+       27064,
+       10,
+       23,
+       2
+      ],
+      [
+       571,
+       19163,
+       2612,
+       23481
+      ],
+      [
+       324,
+       170,
+       857,
+       135
+      ],
+      [
+       28,
+       515,
+       369,
+       9661
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.967,
+       "exhaustividad": 0.9987,
+       "f1": 0.9826,
+       "iou": 0.9658,
+       "pixeles_verdad": 27099
+      },
+      "vegetacion_natural": {
+       "precision": 0.965,
+       "exhaustividad": 0.4182,
+       "f1": 0.5835,
+       "iou": 0.4119,
+       "pixeles_verdad": 45827
+      },
+      "cultivos": {
+       "precision": 0.222,
+       "exhaustividad": 0.5767,
+       "f1": 0.3206,
+       "iou": 0.1909,
+       "pixeles_verdad": 1486
+      },
+      "suelo_desnudo": {
+       "precision": 0.2903,
+       "exhaustividad": 0.9137,
+       "f1": 0.4406,
+       "iou": 0.2826,
+       "pixeles_verdad": 10573
+      }
+     }
+    }
+   },
+   "POSLLUVIAS": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.7920566069646197,
+     "f1_macro": 0.7324358449750854,
+     "miou": 0.6048682505375279,
+     "pixeles": 1022913,
+     "matriz": [
+      [
+       282721,
+       6710,
+       7787,
+       2972
+      ],
+      [
+       3919,
+       141821,
+       11731,
+       57724
+      ],
+      [
+       8969,
+       30464,
+       47623,
+       18718
+      ],
+      [
+       2090,
+       52859,
+       8765,
+       338040
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9497,
+       "exhaustividad": 0.9418,
+       "f1": 0.9457,
+       "iou": 0.897,
+       "pixeles_verdad": 300190
+      },
+      "vegetacion_natural": {
+       "precision": 0.6117,
+       "exhaustividad": 0.659,
+       "f1": 0.6345,
+       "iou": 0.4646,
+       "pixeles_verdad": 215195
+      },
+      "cultivos": {
+       "precision": 0.6274,
+       "exhaustividad": 0.4502,
+       "f1": 0.5243,
+       "iou": 0.3552,
+       "pixeles_verdad": 105774
+      },
+      "suelo_desnudo": {
+       "precision": 0.8098,
+       "exhaustividad": 0.8414,
+       "f1": 0.8253,
+       "iou": 0.7025,
+       "pixeles_verdad": 401754
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.7867270694828499,
+     "f1_macro": 0.667295342994584,
+     "miou": 0.5498307251396459,
+     "pixeles": 84985,
+     "matriz": [
+      [
+       27081,
+       6,
+       8,
+       4
+      ],
+      [
+       600,
+       29472,
+       2109,
+       13646
+      ],
+      [
+       287,
+       227,
+       823,
+       149
+      ],
+      [
+       30,
+       836,
+       223,
+       9484
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9672,
+       "exhaustividad": 0.9993,
+       "f1": 0.983,
+       "iou": 0.9666,
+       "pixeles_verdad": 27099
+      },
+      "vegetacion_natural": {
+       "precision": 0.965,
+       "exhaustividad": 0.6431,
+       "f1": 0.7718,
+       "iou": 0.6285,
+       "pixeles_verdad": 45827
+      },
+      "cultivos": {
+       "precision": 0.2602,
+       "exhaustividad": 0.5538,
+       "f1": 0.3541,
+       "iou": 0.2151,
+       "pixeles_verdad": 1486
+      },
+      "suelo_desnudo": {
+       "precision": 0.4073,
+       "exhaustividad": 0.897,
+       "f1": 0.5603,
+       "iou": 0.3891,
+       "pixeles_verdad": 10573
+      }
+     }
+    }
+   },
+   "PRELLUVIAS": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.7750715025979423,
+     "f1_macro": 0.7010933403370523,
+     "miou": 0.5722574311250083,
+     "pixeles": 1140518,
+     "matriz": [
+      [
+       308793,
+       6484,
+       10496,
+       5882
+      ],
+      [
+       3255,
+       113530,
+       11409,
+       105537
+      ],
+      [
+       9550,
+       28134,
+       49421,
+       29473
+      ],
+      [
+       1573,
+       36227,
+       8515,
+       412239
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9555,
+       "exhaustividad": 0.9311,
+       "f1": 0.9431,
+       "iou": 0.8924,
+       "pixeles_verdad": 331655
+      },
+      "vegetacion_natural": {
+       "precision": 0.6158,
+       "exhaustividad": 0.4857,
+       "f1": 0.5431,
+       "iou": 0.3727,
+       "pixeles_verdad": 233731
+      },
+      "cultivos": {
+       "precision": 0.619,
+       "exhaustividad": 0.4239,
+       "f1": 0.5032,
+       "iou": 0.3362,
+       "pixeles_verdad": 116578
+      },
+      "suelo_desnudo": {
+       "precision": 0.7453,
+       "exhaustividad": 0.899,
+       "f1": 0.815,
+       "iou": 0.6877,
+       "pixeles_verdad": 458554
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.6705418603282932,
+     "f1_macro": 0.6141986674177531,
+     "miou": 0.4885159244178833,
+     "pixeles": 84985,
+     "matriz": [
+      [
+       27073,
+       3,
+       17,
+       6
+      ],
+      [
+       492,
+       19019,
+       1559,
+       24757
+      ],
+      [
+       252,
+       13,
+       946,
+       275
+      ],
+      [
+       12,
+       433,
+       180,
+       9948
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9728,
+       "exhaustividad": 0.999,
+       "f1": 0.9858,
+       "iou": 0.9719,
+       "pixeles_verdad": 27099
+      },
+      "vegetacion_natural": {
+       "precision": 0.9769,
+       "exhaustividad": 0.415,
+       "f1": 0.5826,
+       "iou": 0.411,
+       "pixeles_verdad": 45827
+      },
+      "cultivos": {
+       "precision": 0.3501,
+       "exhaustividad": 0.6366,
+       "f1": 0.4518,
+       "iou": 0.2918,
+       "pixeles_verdad": 1486
+      },
+      "suelo_desnudo": {
+       "precision": 0.2843,
+       "exhaustividad": 0.9409,
+       "f1": 0.4367,
+       "iou": 0.2794,
+       "pixeles_verdad": 10573
+      }
+     }
+    }
+   }
+  },
+  "TEST": {
+   "SECA": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.8410962581153731,
+     "f1_macro": 0.7775001882485131,
+     "miou": 0.6625319882358629,
+     "pixeles": 1177241,
+     "matriz": [
+      [
+       369735,
+       3586,
+       5401,
+       544
+      ],
+      [
+       5659,
+       214655,
+       14705,
+       25959
+      ],
+      [
+       1731,
+       24145,
+       47450,
+       23994
+      ],
+      [
+       5671,
+       64479,
+       11194,
+       358333
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9659,
+       "exhaustividad": 0.9749,
+       "f1": 0.9704,
+       "iou": 0.9424,
+       "pixeles_verdad": 379266
+      },
+      "vegetacion_natural": {
+       "precision": 0.6995,
+       "exhaustividad": 0.8225,
+       "f1": 0.756,
+       "iou": 0.6078,
+       "pixeles_verdad": 260978
+      },
+      "cultivos": {
+       "precision": 0.6025,
+       "exhaustividad": 0.4876,
+       "f1": 0.539,
+       "iou": 0.3689,
+       "pixeles_verdad": 97320
+      },
+      "suelo_desnudo": {
+       "precision": 0.8765,
+       "exhaustividad": 0.815,
+       "f1": 0.8446,
+       "iou": 0.731,
+       "pixeles_verdad": 439677
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.8949495157210718,
+     "f1_macro": 0.6810210860678929,
+     "miou": 0.5839842016635777,
+     "pixeles": 97258,
+     "matriz": [
+      [
+       41272,
+       6,
+       35,
+       0
+      ],
+      [
+       415,
+       41038,
+       2684,
+       5787
+      ],
+      [
+       34,
+       19,
+       636,
+       80
+      ],
+      [
+       281,
+       767,
+       109,
+       4095
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9826,
+       "exhaustividad": 0.999,
+       "f1": 0.9907,
+       "iou": 0.9817,
+       "pixeles_verdad": 41313
+      },
+      "vegetacion_natural": {
+       "precision": 0.9811,
+       "exhaustividad": 0.822,
+       "f1": 0.8945,
+       "iou": 0.8092,
+       "pixeles_verdad": 49924
+      },
+      "cultivos": {
+       "precision": 0.1836,
+       "exhaustividad": 0.827,
+       "f1": 0.3005,
+       "iou": 0.1768,
+       "pixeles_verdad": 769
+      },
+      "suelo_desnudo": {
+       "precision": 0.4111,
+       "exhaustividad": 0.7797,
+       "f1": 0.5383,
+       "iou": 0.3683,
+       "pixeles_verdad": 5252
+      }
+     }
+    }
+   },
+   "HUMEDA": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.8110259496568673,
+     "f1_macro": 0.7232220944665045,
+     "miou": 0.6046242645621279,
+     "pixeles": 1177241,
+     "matriz": [
+      [
+       367418,
+       3533,
+       6009,
+       2306
+      ],
+      [
+       7036,
+       185894,
+       11375,
+       56673
+      ],
+      [
+       1664,
+       28851,
+       31877,
+       34928
+      ],
+      [
+       5539,
+       58290,
+       6264,
+       369584
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9627,
+       "exhaustividad": 0.9688,
+       "f1": 0.9657,
+       "iou": 0.9337,
+       "pixeles_verdad": 379266
+      },
+      "vegetacion_natural": {
+       "precision": 0.6721,
+       "exhaustividad": 0.7123,
+       "f1": 0.6916,
+       "iou": 0.5286,
+       "pixeles_verdad": 260978
+      },
+      "cultivos": {
+       "precision": 0.5741,
+       "exhaustividad": 0.3275,
+       "f1": 0.4171,
+       "iou": 0.2635,
+       "pixeles_verdad": 97320
+      },
+      "suelo_desnudo": {
+       "precision": 0.7974,
+       "exhaustividad": 0.8406,
+       "f1": 0.8184,
+       "iou": 0.6926,
+       "pixeles_verdad": 439677
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.8250940796643977,
+     "f1_macro": 0.6012814739467744,
+     "miou": 0.5022443094784276,
+     "pixeles": 97258,
+     "matriz": [
+      [
+       41234,
+       9,
+       32,
+       38
+      ],
+      [
+       1213,
+       34656,
+       2564,
+       11491
+      ],
+      [
+       24,
+       151,
+       479,
+       115
+      ],
+      [
+       244,
+       1017,
+       113,
+       3878
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9653,
+       "exhaustividad": 0.9981,
+       "f1": 0.9814,
+       "iou": 0.9635,
+       "pixeles_verdad": 41313
+      },
+      "vegetacion_natural": {
+       "precision": 0.9672,
+       "exhaustividad": 0.6942,
+       "f1": 0.8082,
+       "iou": 0.6782,
+       "pixeles_verdad": 49924
+      },
+      "cultivos": {
+       "precision": 0.1503,
+       "exhaustividad": 0.6229,
+       "f1": 0.2421,
+       "iou": 0.1377,
+       "pixeles_verdad": 769
+      },
+      "suelo_desnudo": {
+       "precision": 0.2498,
+       "exhaustividad": 0.7384,
+       "f1": 0.3734,
+       "iou": 0.2295,
+       "pixeles_verdad": 5252
+      }
+     }
+    }
+   },
+   "POSLLUVIAS": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.8235088556671155,
+     "f1_macro": 0.7474916375724353,
+     "miou": 0.6288871698442823,
+     "pixeles": 1055934,
+     "matriz": [
+      [
+       336006,
+       3225,
+       4057,
+       738
+      ],
+      [
+       6284,
+       187081,
+       10110,
+       36314
+      ],
+      [
+       1933,
+       27159,
+       32814,
+       21191
+      ],
+      [
+       6228,
+       61508,
+       7616,
+       313670
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9588,
+       "exhaustividad": 0.9767,
+       "f1": 0.9677,
+       "iou": 0.9373,
+       "pixeles_verdad": 344026
+      },
+      "vegetacion_natural": {
+       "precision": 0.6706,
+       "exhaustividad": 0.7802,
+       "f1": 0.7213,
+       "iou": 0.564,
+       "pixeles_verdad": 239789
+      },
+      "cultivos": {
+       "precision": 0.601,
+       "exhaustividad": 0.3949,
+       "f1": 0.4766,
+       "iou": 0.3129,
+       "pixeles_verdad": 83097
+      },
+      "suelo_desnudo": {
+       "precision": 0.8434,
+       "exhaustividad": 0.8063,
+       "f1": 0.8244,
+       "iou": 0.7013,
+       "pixeles_verdad": 389022
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.8664274404162126,
+     "f1_macro": 0.6306326626876753,
+     "miou": 0.5366416338658656,
+     "pixeles": 97258,
+     "matriz": [
+      [
+       41285,
+       3,
+       25,
+       0
+      ],
+      [
+       482,
+       38918,
+       2103,
+       8421
+      ],
+      [
+       10,
+       215,
+       439,
+       105
+      ],
+      [
+       325,
+       1174,
+       128,
+       3625
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9806,
+       "exhaustividad": 0.9993,
+       "f1": 0.9899,
+       "iou": 0.9799,
+       "pixeles_verdad": 41313
+      },
+      "vegetacion_natural": {
+       "precision": 0.9655,
+       "exhaustividad": 0.7795,
+       "f1": 0.8626,
+       "iou": 0.7584,
+       "pixeles_verdad": 49924
+      },
+      "cultivos": {
+       "precision": 0.1629,
+       "exhaustividad": 0.5709,
+       "f1": 0.2535,
+       "iou": 0.1451,
+       "pixeles_verdad": 769
+      },
+      "suelo_desnudo": {
+       "precision": 0.2983,
+       "exhaustividad": 0.6902,
+       "f1": 0.4166,
+       "iou": 0.2631,
+       "pixeles_verdad": 5252
+      }
+     }
+    }
+   },
+   "PRELLUVIAS": {
+    "pseudoetiqueta": {
+     "exactitud_global": 0.8269649120273589,
+     "f1_macro": 0.745802969184391,
+     "miou": 0.6293531674389342,
+     "pixeles": 1177241,
+     "matriz": [
+      [
+       366464,
+       3878,
+       6271,
+       2653
+      ],
+      [
+       5296,
+       185876,
+       15641,
+       54165
+      ],
+      [
+       1611,
+       24246,
+       37742,
+       33721
+      ],
+      [
+       4115,
+       45239,
+       6868,
+       383455
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9708,
+       "exhaustividad": 0.9662,
+       "f1": 0.9685,
+       "iou": 0.939,
+       "pixeles_verdad": 379266
+      },
+      "vegetacion_natural": {
+       "precision": 0.717,
+       "exhaustividad": 0.7122,
+       "f1": 0.7146,
+       "iou": 0.5559,
+       "pixeles_verdad": 260978
+      },
+      "cultivos": {
+       "precision": 0.5674,
+       "exhaustividad": 0.3878,
+       "f1": 0.4607,
+       "iou": 0.2993,
+       "pixeles_verdad": 97320
+      },
+      "suelo_desnudo": {
+       "precision": 0.809,
+       "exhaustividad": 0.8721,
+       "f1": 0.8394,
+       "iou": 0.7232,
+       "pixeles_verdad": 439677
+      }
+     }
+    },
+    "consenso_2020_2021": {
+     "exactitud_global": 0.8398383680519854,
+     "f1_macro": 0.6102584884670664,
+     "miou": 0.515283114433521,
+     "pixeles": 97258,
+     "matriz": [
+      [
+       41239,
+       4,
+       54,
+       16
+      ],
+      [
+       658,
+       35813,
+       2693,
+       10760
+      ],
+      [
+       44,
+       90,
+       434,
+       201
+      ],
+      [
+       172,
+       793,
+       92,
+       4195
+      ]
+     ],
+     "por_clase": {
+      "construido": {
+       "precision": 0.9792,
+       "exhaustividad": 0.9982,
+       "f1": 0.9886,
+       "iou": 0.9775,
+       "pixeles_verdad": 41313
+      },
+      "vegetacion_natural": {
+       "precision": 0.9758,
+       "exhaustividad": 0.7174,
+       "f1": 0.8269,
+       "iou": 0.7048,
+       "pixeles_verdad": 49924
+      },
+      "cultivos": {
+       "precision": 0.1326,
+       "exhaustividad": 0.5644,
+       "f1": 0.2147,
+       "iou": 0.1203,
+       "pixeles_verdad": 769
+      },
+      "suelo_desnudo": {
+       "precision": 0.2765,
+       "exhaustividad": 0.7987,
+       "f1": 0.4108,
+       "iou": 0.2585,
+       "pixeles_verdad": 5252
+      }
+     }
+    }
+   }
+  }
+ },
+ "comparacion_anterior": {
+  "archivo": "unet_SR_c4_20261208T144558Z.pt",
+  "por_estacion": {
+   "TODAS": {
+    "referencia": "consenso_2020_2021",
+    "exactitud": 0.8328,
+    "f1_macro": 0.6073,
+    "miou": 0.512,
+    "f1_construido": 0.9931,
+    "pixeles": 389032
+   },
+   "SECA": {
+    "referencia": "consenso_2020_2021",
+    "exactitud": 0.8956,
+    "f1_macro": 0.6842,
+    "miou": 0.5865,
+    "f1_construido": 0.9943,
+    "pixeles": 97258
+   },
+   "HUMEDA": {
+    "referencia": "consenso_2020_2021",
+    "exactitud": 0.8209,
+    "f1_macro": 0.592,
+    "miou": 0.4977,
+    "f1_construido": 0.9891,
+    "pixeles": 97258
+   },
+   "POSLLUVIAS": {
+    "referencia": "consenso_2020_2021",
+    "exactitud": 0.8594,
+    "f1_macro": 0.6219,
+    "miou": 0.5293,
+    "f1_construido": 0.9945,
+    "pixeles": 97258
+   },
+   "PRELLUVIAS": {
+    "referencia": "consenso_2020_2021",
+    "exactitud": 0.7555,
+    "f1_macro": 0.5482,
+    "miou": 0.454,
+    "f1_construido": 0.9945,
+    "pixeles": 97258
+   }
+  }
+ },
+ "historial": [
+  {
+   "epoca": 1,
+   "perdida": 1.6057,
+   "val_miou": 0.4128,
+   "val_f1_macro": 0.5349
+  },
+  {
+   "epoca": 2,
+   "perdida": 1.278,
+   "val_miou": 0.4797,
+   "val_f1_macro": 0.6102
+  },
+  {
+   "epoca": 3,
+   "perdida": 1.109,
+   "val_miou": 0.4734,
+   "val_f1_macro": 0.604
+  },
+  {
+   "epoca": 4,
+   "perdida": 0.997,
+   "val_miou": 0.5062,
+   "val_f1_macro": 0.642
+  },
+  {
+   "epoca": 5,
+   "perdida": 0.9202,
+   "val_miou": 0.4572,
+   "val_f1_macro": 0.5812
+  },
+  {
+   "epoca": 6,
+   "perdida": 0.8591,
+   "val_miou": 0.4953,
+   "val_f1_macro": 0.6217
+  },
+  {
+   "epoca": 7,
+   "perdida": 0.8095,
+   "val_miou": 0.5228,
+   "val_f1_macro": 0.6522
+  },
+  {
+   "epoca": 8,
+   "perdida": 0.7817,
+   "val_miou": 0.5426,
+   "val_f1_macro": 0.6717
+  },
+  {
+   "epoca": 9,
+   "perdida": 0.7681,
+   "val_miou": 0.5571,
+   "val_f1_macro": 0.6881
+  },
+  {
+   "epoca": 10,
+   "perdida": 0.758,
+   "val_miou": 0.5276,
+   "val_f1_macro": 0.6597
+  },
+  {
+   "epoca": 11,
+   "perdida": 0.7254,
+   "val_miou": 0.5358,
+   "val_f1_macro": 0.6704
+  },
+  {
+   "epoca": 12,
+   "perdida": 0.7124,
+   "val_miou": 0.5325,
+   "val_f1_macro": 0.6675
+  },
+  {
+   "epoca": 13,
+   "perdida": 0.7041,
+   "val_miou": 0.5457,
+   "val_f1_macro": 0.6755
+  },
+  {
+   "epoca": 14,
+   "perdida": 0.6752,
+   "val_miou": 0.546,
+   "val_f1_macro": 0.6739
+  },
+  {
+   "epoca": 15,
+   "perdida": 0.6644,
+   "val_miou": 0.53,
+   "val_f1_macro": 0.6618
+  },
+  {
+   "epoca": 16,
+   "perdida": 0.6472,
+   "val_miou": 0.5491,
+   "val_f1_macro": 0.6785
+  },
+  {
+   "epoca": 17,
+   "perdida": 0.641,
+   "val_miou": 0.542,
+   "val_f1_macro": 0.6691
+  },
+  {
+   "epoca": 18,
+   "perdida": 0.6294,
+   "val_miou": 0.5756,
+   "val_f1_macro": 0.7057
+  },
+  {
+   "epoca": 19,
+   "perdida": 0.6166,
+   "val_miou": 0.5682,
+   "val_f1_macro": 0.6986
+  },
+  {
+   "epoca": 20,
+   "perdida": 0.5933,
+   "val_miou": 0.5479,
+   "val_f1_macro": 0.6763
+  },
+  {
+   "epoca": 21,
+   "perdida": 0.588,
+   "val_miou": 0.5638,
+   "val_f1_macro": 0.6941
+  },
+  {
+   "epoca": 22,
+   "perdida": 0.5758,
+   "val_miou": 0.5634,
+   "val_f1_macro": 0.6956
+  },
+  {
+   "epoca": 23,
+   "perdida": 0.5617,
+   "val_miou": 0.5484,
+   "val_f1_macro": 0.6799
+  },
+  {
+   "epoca": 24,
+   "perdida": 0.5521,
+   "val_miou": 0.5622,
+   "val_f1_macro": 0.6932
+  },
+  {
+   "epoca": 25,
+   "perdida": 0.5363,
+   "val_miou": 0.5686,
+   "val_f1_macro": 0.699
+  },
+  {
+   "epoca": 26,
+   "perdida": 0.5214,
+   "val_miou": 0.5789,
+   "val_f1_macro": 0.7093
+  },
+  {
+   "epoca": 27,
+   "perdida": 0.515,
+   "val_miou": 0.5612,
+   "val_f1_macro": 0.6918
+  },
+  {
+   "epoca": 28,
+   "perdida": 0.4975,
+   "val_miou": 0.5601,
+   "val_f1_macro": 0.6899
+  },
+  {
+   "epoca": 29,
+   "perdida": 0.4881,
+   "val_miou": 0.5651,
+   "val_f1_macro": 0.6953
+  },
+  {
+   "epoca": 30,
+   "perdida": 0.4797,
+   "val_miou": 0.5559,
+   "val_f1_macro": 0.6848
+  },
+  {
+   "epoca": 31,
+   "perdida": 0.4658,
+   "val_miou": 0.5649,
+   "val_f1_macro": 0.6953
+  },
+  {
+   "epoca": 32,
+   "perdida": 0.4549,
+   "val_miou": 0.5686,
+   "val_f1_macro": 0.6985
+  },
+  {
+   "epoca": 33,
+   "perdida": 0.4475,
+   "val_miou": 0.5681,
+   "val_f1_macro": 0.698
+  },
+  {
+   "epoca": 34,
+   "perdida": 0.4367,
+   "val_miou": 0.5663,
+   "val_f1_macro": 0.6962
+  },
+  {
+   "epoca": 35,
+   "perdida": 0.4314,
+   "val_miou": 0.5603,
+   "val_f1_macro": 0.69
+  },
+  {
+   "epoca": 36,
+   "perdida": 0.4266,
+   "val_miou": 0.5661,
+   "val_f1_macro": 0.696
+  },
+  {
+   "epoca": 37,
+   "perdida": 0.4213,
+   "val_miou": 0.5631,
+   "val_f1_macro": 0.6922
+  },
+  {
+   "epoca": 38,
+   "perdida": 0.4173,
+   "val_miou": 0.5657,
+   "val_f1_macro": 0.6954
+  },
+  {
+   "epoca": 39,
+   "perdida": 0.416,
+   "val_miou": 0.561,
+   "val_f1_macro": 0.6904
+  },
+  {
+   "epoca": 40,
+   "perdida": 0.4176,
+   "val_miou": 0.5618,
+   "val_f1_macro": 0.6914
+  }
+ ],
+ "entrenamiento": {
+  "epocas": 40,
+  "mejor_epoca": 26,
+  "minutos": 5.2,
+  "dispositivo": "cuda",
+  "base": 32,
+  "tta_evaluacion": true,
+  "perdida": "entropía cruzada ponderada + 0,5 × Dice",
+  "aumento": "rotación, volteo, brillo ±10 %",
+  "parches_train": 5421,
+  "parches_val": 1247,
+  "parches_test": 1287
+ }
+}
