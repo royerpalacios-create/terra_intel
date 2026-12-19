@@ -106,3 +106,20 @@ def test_metricas_del_modelo_bien_formadas():
     assert 0 < met["exactitud"] <= 1
     assert datos.estaciones_modelo()
     json.dumps(met)
+
+
+def test_sectores_suman_el_total():
+    from terra import cambios, datos, sectores
+
+    est = "SECA"
+    s = datos.serie_clases(True, est)
+    r = cambios.Resultado(s[0], s[-1], 10)
+    tab = sectores.por_sector(r)
+    dist = sectores.por_distancia(r)
+    assert list(tab.index) == sectores.SECTORES
+    assert abs(tab["Nuevo construido (km²)"].sum() - r.nuevo_construido) < 1e-6
+    assert abs(dist["Nuevo construido (km²)"].sum() - r.nuevo_construido) < 1e-6
+    assert abs(tab["% del nuevo construido"].sum() - 100) < 1e-6
+    sector, distancia, (f, c), _ = sectores.malla()
+    assert sector[int(f), int(c)] == 0 and distancia[int(f), int(c)] < 0.02   # la plaza cae en el centro
+    assert "sector" in sectores.texto(tab, dist)

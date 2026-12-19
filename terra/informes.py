@@ -6,13 +6,14 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-from . import datos, geo
+from . import datos, geo, sectores
 from .config import ASSETS, CLASES, MODELOS, colores, fmt, hexa, info_estacion
 
 SECCIONES = {
     "resumen": "Resumen ejecutivo",
     "mapas": "Mapas: inicial, final y cambios",
     "matriz": "Matriz de transición",
+    "sectores": "¿Dónde ocurrieron los cambios? (sectores)",
     "evolucion": "Gráficos de evolución",
     "metodo": "Metodología y fuentes",
     "limites": "Limitaciones y confiabilidad",
@@ -174,6 +175,58 @@ def pdf(a0: int, a1: int, res, serie_areas: pd.DataFrame, secciones: list[str], 
             fig.text(0.07, 0.03, "Terra Intel · página 2", fontsize=7, color="#8A9A9F")
             pdfp.savefig(fig)
             plt.close(fig)
+
+        if "sectores" in secciones:
+            tab, dist = sectores.por_sector(res), sectores.por_distancia(res)
+            fig = plt.figure(figsize=(8.27, 11.69))
+            fig.text(0.07, 0.94, "¿Dónde ocurrieron los cambios?", fontsize=13, weight="bold", color="#1F2A2E")
+            fig.text(0.07, 0.92, f"Sectores cardinales y distancia desde la Plaza de Armas de Puno · {_et(a0, est)} → {_et(a1, est)}",
+                     fontsize=8, color="#5A6B71")
+            fig.text(0.07, 0.905, sectores.texto(tab, dist), fontsize=8.5, color="#3A4A50", wrap=True, va="top")
+            ax = fig.add_axes([0.05, 0.42, 0.4, 0.4])
+            _imagen_mapa(ax, sectores.dibujar(sectores.imagen_nuevo(res), color=(29, 110, 119)),
+                         "Rojo: nuevo construido · gris: construido que ya existía")
+            ax = fig.add_axes([0.55, 0.52, 0.36, 0.3], projection="polar")
+            v = tab["Nuevo construido (km²)"].values[1:]
+            ang = np.radians(np.arange(8) * 45)
+            ax.bar(ang, v, width=np.radians(40), color="#E5534B", alpha=0.85)
+            ax.set_theta_zero_location("N")
+            ax.set_theta_direction(-1)
+            ax.set_xticks(ang)
+            ax.set_xticklabels(sectores.CORTOS[1:], fontsize=8, weight="bold")
+            ax.tick_params(axis="y", labelsize=6, colors="#5A6B71")
+            ax.set_title("Nuevo construido por dirección (km²)", fontsize=8, color="#3A4A50", pad=14)
+            ax = fig.add_axes([0.6, 0.39, 0.32, 0.09])
+            ax.bar(range(len(dist)), dist["Nuevo construido (km²)"], color="#E5534B")
+            ax.set_xticks(range(len(dist)))
+            ax.set_xticklabels(dist.index, fontsize=6.5, rotation=20)
+            ax.tick_params(axis="y", labelsize=6.5)
+            ax.set_title("Nuevo construido según distancia a la plaza (km²)", fontsize=7.5, color="#3A4A50", loc="left")
+            for s_ in ("top", "right"):
+                ax.spines[s_].set_visible(False)
+            t = tab[tab["Área analizada (km²)"] > 0.01]
+            ax = fig.add_axes([0.07, 0.08, 0.86, 0.25])
+            ax.axis("off")
+            cols = ["Nuevo construido (km²)", "% del nuevo construido", "Construido perdido (km²)", "Superficie con cambio (km²)",
+                    "% del sector que cambió", "Área analizada (km²)"]
+            celdas = [[fmt(r[c], 0 if c.startswith("% del nuevo") else (1 if c.startswith("%") else 2)) for c in cols] for _, r in t.iterrows()]
+            tb = ax.table(cellText=celdas, rowLabels=list(t.index),
+                          colLabels=["Nuevo\nconstruido km²", "% del nuevo\nconstruido", "Construido\nperdido km²", "Cambio\ntotal km²",
+                                     "% del sector\nque cambió", "Área\nanalizada km²"], loc="upper center", cellLoc="right")
+            tb.auto_set_font_size(False)
+            tb.set_fontsize(7.5)
+            tb.scale(1, 1.35)
+            for (r, c), cel in tb.get_celld().items():
+                cel.set_edgecolor("#D5DDE0")
+                if r == 0:
+                    cel.set_height(cel.get_height() * 1.6)
+                if r == 0 or c == -1:
+                    cel.set_text_props(weight="bold", color="#3A4A50")
+            fig.text(0.07, 0.05, "Centro: radio de 1 km alrededor de la Plaza de Armas. Cada sector abarca 45° desde la plaza hasta el borde del "
+                     "área de estudio; el este es casi todo lago (excluido).", fontsize=7, color="#5A6B71", wrap=True)
+            fig.text(0.07, 0.03, "Terra Intel · página 3", fontsize=7, color="#8A9A9F")
+            pdfp.savefig(fig)
+            plt.close(fig)
     return buf.getvalue()
 
 
@@ -207,6 +260,8 @@ def excel(a0, a1, res, serie_areas: pd.DataFrame, est: str = "SECA") -> bytes:
         res.matriz.round(4).to_excel(w, "Matriz de transición")
         res.resumen.round(4).to_excel(w, "Ganancia y pérdida")
         serie_areas.round(4).to_excel(w, "Áreas por año")
+        sectores.por_sector(res).round(4).to_excel(w, "Por sector")
+        sectores.por_distancia(res).round(4).to_excel(w, "Por distancia a la plaza")
     return buf.getvalue()
 
 
@@ -242,6 +297,26 @@ def word(a0, a1, res, secciones: list[str], autor: str = "", zona: str = "Ciudad
             t.cell(i + 1, 0).text = idx
             for j, v in enumerate(fila):
                 t.cell(i + 1, j + 1).text = fmt(v)
+    if "sectores" in secciones:
+        tab, dist = sectores.por_sector(res), sectores.por_distancia(res)
+        doc.add_heading("¿Dónde ocurrieron los cambios?", 2)
+        doc.add_paragraph(sectores.texto(tab, dist))
+        b = io.BytesIO()
+        Image.fromarray(sectores.dibujar(sectores.imagen_nuevo(res), color=(29, 110, 119))).save(b, "PNG")
+        b.seek(0)
+        doc.add_picture(b, width=Cm(9))
+        t = tab[tab["Área analizada (km²)"] > 0.01]
+        cab = ["Sector", "Nuevo construido (km²)", "% del nuevo construido", "Construido perdido (km²)", "Cambio total (km²)", "% del sector que cambió"]
+        tw = doc.add_table(rows=len(t) + 1, cols=len(cab))
+        tw.style = "Light Grid Accent 1"
+        for j, c in enumerate(cab):
+            tw.cell(0, j).text = c
+        for i, (nom, r) in enumerate(t.iterrows()):
+            vals = [nom, fmt(r["Nuevo construido (km²)"]), f"{fmt(r['% del nuevo construido'], 0)} %", fmt(r["Construido perdido (km²)"]),
+                    fmt(r["Superficie con cambio (km²)"]), f"{fmt(r['% del sector que cambió'], 1)} %"]
+            for j, v in enumerate(vals):
+                tw.cell(i + 1, j).text = v
+        doc.add_paragraph("Centro: radio de 1 km alrededor de la Plaza de Armas. Cada sector abarca 45° desde la plaza hasta el borde del área de estudio.")
     if "metodo" in secciones:
         doc.add_heading("Metodología y fuentes", 2)
         doc.add_paragraph(metodo(est))

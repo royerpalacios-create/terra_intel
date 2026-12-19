@@ -183,3 +183,5 @@ cython_debug/
 usuario/
 datos/cache/
 *.zip
+.nicegui/
+videos/salida/

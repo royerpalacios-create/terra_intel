@@ -5,7 +5,7 @@ import json
 import numpy as np
 from nicegui import app, ui
 
-from ... import cambios, datos, geo, historial
+from ... import cambios, datos, geo, historial, sectores
 from ...config import CLASES, CLASES_CORTAS, area, colores, fmt, hexa, info_estacion, preferencias
 from ..marco import aviso_estacion, chip, img, kpi, leyenda, pagina, sin_modelo_o_datos, tabla_html
 
@@ -118,11 +118,15 @@ def deteccion():
             st["res"], st["mascara"] = res, mascara
             nombre = st["zona"]["nombre"] if mascara is not None else "Ciudad completa"
             mini = geo.png(_miniatura(res, mascara))
+            tab = sectores.por_sector(res)
+            nuevo = tab["Nuevo construido (km²)"].drop("Centro")
+            st["sectores"], st["distancias"] = tab, sectores.por_distancia(res)
             item = historial.guardar("Detección", f"{nombre} · cambios · {info_estacion(est)['corto'].lower()}", {
                 "est": est, "a0": st["a0"], "a1": st["a1"], "suav": st["suav"], "min": st["min"], "area": st["area"],
                 "zona": st["zona"] if mascara is not None else None},
                 {"area_total": res.area_total, "area_cambio": res.area_cambio, "pct": res.pct_cambio,
-                 "nuevo_construido": res.nuevo_construido, "neto_construido": res.neto_construido}, mini)
+                 "nuevo_construido": res.nuevo_construido, "neto_construido": res.neto_construido,
+                 "sector_principal": nuevo.idxmax() if nuevo.max() > 0.005 else ""}, mini)
             st["id"] = item["id"]
             mostrar()
 
@@ -141,7 +145,12 @@ def deteccion():
                 res_img[borde] = (242, 193, 78)
                 rgb0[borde[fs, cs]] = (242, 193, 78)
                 rgb1[borde[fs, cs]] = (242, 193, 78)
+            img_sect = sectores.imagen_nuevo(res, claro=False)
+            if mascara is not None:
+                img_sect[borde] = (242, 193, 78)
+            img_sect = sectores.dibujar(img_sect)[fs, cs]
             res_img = res_img[fs, cs]
+            tab, dist = st["sectores"], st["distancias"]
             resultados.clear()
             with resultados:
                 with ui.row().classes("w-full items-center gap-3"):
@@ -201,10 +210,12 @@ def deteccion():
                                  "data": [{"value": round(v, 3), "itemStyle": {"color": hexa(pal[k])}} for k, v in zip(CLASES, r["Ganancia"])]}],
                         }).style("height:190px")
                         ui.label("Gris: pérdida · color: ganancia. Vegetación y suelo desnudo varían con las lluvias de cada año.").classes("text-[11px] ti-suave")
+                _panel_sectores(img_sect, tab, dist, st, est)
                 with ui.row().classes("w-full gap-2 items-center"):
                     ui.label("Exportar").classes("ti-titulo mr-2")
                     ui.button("Mapa de cambios (PNG)", icon="image", on_click=lambda: ui.download.content(geo.png(res_img), f"cambios_{est.lower()}_{st['a0']}_{st['a1']}.png")).props("outline dense no-caps")
                     ui.button("Matriz (CSV)", icon="table_view", on_click=lambda: ui.download.content(res.matriz.round(4).to_csv().encode("utf-8-sig"), f"matriz_{est.lower()}_{st['a0']}_{st['a1']}.csv")).props("outline dense no-caps")
+                    ui.button("Por sector (CSV)", icon="explore", on_click=lambda: ui.download.content(_csv_sectores(tab, dist), f"sectores_{est.lower()}_{st['a0']}_{st['a1']}.csv")).props("outline dense no-caps")
                     ui.button("Transiciones (GeoTIFF)", icon="map", on_click=lambda: ui.download.content(geo.geotiff(res.codigo(), "decenas=clase inicial, unidades=clase final, 0=sin cambio"), f"transiciones_{est.lower()}_{st['a0']}_{st['a1']}.tif")).props("outline dense no-caps")
                     ui.button("Zonas con cambio (GeoJSON)", icon="polyline", on_click=lambda: ui.download.content(geo.geojson_cambios(res, {0: "", **CLASES}), f"zonas_cambio_{est.lower()}_{st['a0']}_{st['a1']}.geojson")).props("outline dense no-caps")
                     ui.space()
@@ -217,6 +228,59 @@ def deteccion():
 
         if pedido.get("autorun"):
             ui.timer(0.05, ejecutar, once=True)
+
+
+def _csv_sectores(tab, dist) -> bytes:
+    import pandas as pd
+
+    t = pd.concat([tab.assign(Tipo="Sector"), dist.rename_axis("Sector").assign(Tipo="Distancia a la plaza")])
+    return t.round(4).to_csv().encode("utf-8-sig")
+
+
+def _panel_sectores(img_sect, tab, dist, st, est):
+    """¿Dónde ocurrieron los cambios? Sectores cardinales desde la Plaza de Armas y anillos de distancia."""
+    tab = tab[tab["Área analizada (km²)"] > 0.01]
+    nuevo = tab["Nuevo construido (km²)"]
+    top = nuevo.drop("Centro", errors="ignore").idxmax() if nuevo.max() > 0.005 else None
+    with ui.column().classes("ti-panel p-4 gap-3 w-full"):
+        with ui.row().classes("w-full items-center gap-3"):
+            ui.icon("explore").classes("text-[22px]").style("color:var(--ti-acento)")
+            ui.label("¿Dónde ocurrieron los cambios?").classes("text-base font-semibold")
+            if top:
+                chip(f"Mayor crecimiento: {top.lower()}", "ok")
+        ui.label(sectores.texto(st["sectores"], dist)).classes("text-sm").style("line-height:1.5")
+        with ui.element("div").classes("grid gap-4 w-full").style("grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.35fr)"):
+            with ui.column().classes("gap-1 min-w-0"):
+                ui.label("Rojo: nuevo construido · gris: construido que ya existía").classes("text-xs font-semibold ti-tenue")
+                with ui.element("div").classes("w-full flex justify-center").style("height:380px;background:var(--ti-mapa);border:1px solid var(--ti-borde);border-radius:8px;overflow:hidden"):
+                    img(_data_url(img_sect), "height:100%;width:auto;max-width:100%;object-fit:contain", "Sectores")
+                ui.label(f"C = centro (radio {fmt(sectores.RADIO_CENTRO_KM, 0)} km). Cada sector abarca 45° desde la plaza hasta el borde del área.").classes("text-[11px] ti-suave")
+            with ui.column().classes("gap-1 min-w-0"):
+                ui.label("Nuevo construido por dirección (km²)").classes("text-xs font-semibold ti-tenue")
+                ui.echart(sectores.rosa_echart(st["sectores"])).style("height:250px")
+                ui.label("Distancia a la Plaza de Armas").classes("text-xs font-semibold ti-tenue mt-1")
+                ui.echart({
+                    "grid": {"left": 44, "right": 10, "top": 10, "bottom": 40},
+                    "xAxis": {"type": "category", "data": list(dist.index), "axisLabel": {"color": "#9AABB1", "fontSize": 10, "interval": 0, "rotate": 20}},
+                    "yAxis": {"type": "value", "axisLabel": {"color": "#9AABB1", "fontSize": 10}, "splitLine": {"lineStyle": {"color": "#2A3A40"}}},
+                    "tooltip": {"trigger": "axis", "valueFormatter": "(v) => v.toFixed(2) + ' km²'"},
+                    "series": [{"type": "bar", "name": "Nuevo construido", "data": [round(float(v), 3) for v in dist["Nuevo construido (km²)"]],
+                                "itemStyle": {"color": "#F28B82", "borderRadius": [3, 3, 0, 0]}}],
+                }).style("height:150px")
+            with ui.column().classes("gap-1 min-w-0"):
+                ui.label(f"Estadísticas por sector · {datos.etiqueta(st['a0'], est)} → {datos.etiqueta(st['a1'], est)}").classes("text-xs font-semibold ti-tenue")
+                filas = [[s, fmt(r["Nuevo construido (km²)"]), f"{fmt(r['% del nuevo construido'], 0)} %",
+                          fmt(r["Superficie con cambio (km²)"]), f"{fmt(r['% del sector que cambió'], 1)} %"] for s, r in tab.iterrows()]
+                nombres = list(tab.index)
+
+                def estilo(i, j):
+                    return "color:#F28B82;font-weight:700" if nombres[i] == top else ""
+
+                ui.html(tabla_html(["Sector", "Nuevo construido km²", "% del nuevo", "Cambio total km²", "% del sector"],
+                                   filas, ["24%", "20%", "16%", "20%", "20%"], estilo), sanitize=False).classes("w-full")
+                ui.label("«% del nuevo»: parte del nuevo construido de toda el área que cae en el sector. «% del sector»: cuánto del sector cambió de cobertura (cualquier clase). "
+                         "El este es casi todo lago, por eso tiene poca superficie analizada. "
+                         "El CSV «Por sector» trae además el construido perdido y la superficie analizada.").classes("text-[11px] ti-suave")
 
 
 def _txt_min(px):
